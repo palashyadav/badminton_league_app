@@ -1,0 +1,37 @@
+<div class="card">
+  <h3>Recent Matches</h3>
+  
+  <% if @recent_matches.any? %>
+    <table>
+      <tr>
+        <th>Date</th>
+        <th>Match</th>
+        <th>Winner</th>
+      </tr>
+      <% @recent_matches.each do |match| %>
+        <tr>
+          <td><%= match.created_at.strftime("%m/%d") %></td>
+          <td>
+            <%= match.player1.name %>
+            <% unless match.player1.active %>
+              <span style="color: gray; font-size: 10px;">(deleted)</span>
+            <% end %>
+            vs 
+            <%= match.player2.name %>
+            <% unless match.player2.active %>
+              <span style="color: gray; font-size: 10px;">(deleted)</span>
+            <% end %>
+          </td>
+          <td class="win">
+            <%= match.winner.name %>
+            <% unless match.winner.active %>
+              <span style="color: gray; font-size: 10px;">(deleted)</span>
+            <% end %>
+          </td>
+        </tr>
+      <% end %>
+    </table>
+  <% else %>
+    <p class="text-center">No matches yet.</p>
+  <% end %>
+</div>

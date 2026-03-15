@@ -1,0 +1,33 @@
+<div class="card">
+  <h2>Players</h2>
+  
+  <p><%= link_to "Add Player", new_player_path, class: "button" %></p>
+  
+  <% if @players.any? %>
+    <table>
+      <tr>
+        <th>Name</th>
+        <th>Wins</th>
+        <th>Losses</th>
+        <th>Matches</th>
+        <th></th>
+      </tr>
+      <% @players.each do |player| %>
+        <tr>
+          <td><%= player.name %></td>
+          <td class="win"><%= player.wins %></td>
+          <td class="loss"><%= player.losses %></td>
+          <td><%= player.matches_played %></td>
+          <td>
+            <%= button_to "Remove", player_path(player), 
+                method: :delete, 
+                data: { confirm: "Delete #{player.name}?" },
+                class: "button button-small" %>
+          </td>
+        </tr>
+      <% end %>
+    </table>
+  <% else %>
+    <p>No players.</p>
+  <% end %>
+</div>

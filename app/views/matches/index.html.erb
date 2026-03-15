@@ -1,0 +1,41 @@
+<div class="card">
+  <h2>Matches</h2>
+  
+  <p><%= link_to "New Match", new_match_path, class: "button" %></p>
+  
+  <% if @matches.any? %>
+    <table>
+      <tr>
+        <th>Date</th>
+        <th>Player 1</th>
+        <th>Player 2</th>
+        <th>Winner</th>
+      </tr>
+      <% @matches.each do |match| %>
+        <tr>
+          <td><%= match.created_at.strftime("%m/%d/%Y") %></td>
+          <td>
+            <%= match.player1.name %>
+            <% unless match.player1.active %>
+              <span style="color: gray;">(deleted)</span>
+            <% end %>
+          </td>
+          <td>
+            <%= match.player2.name %>
+            <% unless match.player2.active %>
+              <span style="color: gray;">(deleted)</span>
+            <% end %>
+          </td>
+          <td class="win">
+            <%= match.winner.name %>
+            <% unless match.winner.active %>
+              <span style="color: gray;">(deleted)</span>
+            <% end %>
+          </td>
+        </tr>
+      <% end %>
+    </table>
+  <% else %>
+    <p>No matches.</p>
+  <% end %>
+</div>
